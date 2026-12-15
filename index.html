@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rapi menyatukan proyek, komunikasi, invoice, dan laporan tim dalam satu ruang kerja yang sederhana dan rapi.">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Rapi — Ruang kerja rapi untuk tim modern</title>
+  <style>
+    :root {
+      --ink: #10291f;
+      --ink-2: #304a40;
+      --muted: #63756d;
+      --paper: #f7f5ee;
+      --paper-2: #fffdf8;
+      --surface: #ffffff;
+      --brand: #1b5b44;
+      --brand-dark: #0f3c2c;
+      --mint: #e5f2d9;
+      --lime: #d7f27e;
+      --coral: #ff7657;
+      --amber: #e9a51a;
+      --line: rgba(16, 41, 31, 0.12);
+      --shadow-sm: 0 2px 10px rgba(16, 41, 31, 0.06);
+      --shadow-md: 0 18px 45px -24px rgba(16, 41, 31, 0.28);
+      --shadow-lg: 0 30px 70px -28px rgba(16, 41, 31, 0.35);
+      --radius: 22px;
+      --container: 1160px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      overflow-wrap: break-word;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--container));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 100;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-150%);
+      transition: transform 0.2s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 3px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.78rem 1.25rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 750;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover svg {
+      transform: translateX(3px);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 12px 26px -10px rgba(27, 91, 68, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-ghost:hover {
+      background: var(--paper-2);
+      border-color: rgba(16, 41, 31, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .btn-lime:hover {
+      background: #e5fc9e;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      border-color: rgba(255, 255, 255, 0.26);
+      color: #fff;
+      background: transparent;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Header & navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 238, 0.88);
+      border-bottom: 1px solid transparent;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .site-header.is-scrolled {
+      border-bottom-color: var(--line);
+      box-shadow: 0 8px 24px -20px rgba(16, 41, 31, 0.45);
+    }
+
+    .nav-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex: none;
+      font-size: 1.28rem;
+      font-weight: 850;
+      letter-spacing: -0.04em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--ink);
+      color: var(--lime);
+      box-shadow: 0 6px 14px -6px rgba(16, 41, 31, 0.55);
+    }
+
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-toggle {
+      display: inline-grid;
+      place-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .primary-nav {
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .primary-nav.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      width: 100%;
+      margin-top: 0.35rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 2.75rem 0 4.25rem;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(215, 242, 126, 0.32), transparent 28rem),
+        radial-gradient(circle at 92% 35%, rgba(255, 118, 87, 0.1), transparent 22rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 1.15rem;
+      padding: 0.42rem 0.78rem;
+      border: 1px solid rgba(27, 91, 68, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--brand-dark);
+      font-size: 0.76rem;
+      font-weight: 750;
+      letter-spacing: 0.01em;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 0 0 rgba(255, 118, 87, 0.45);
+      animation: pulse 2.4s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 118, 87, 0.45); }
+      70%, 100% { box-shadow: 0 0 0 9px rgba(255, 118, 87, 0); }
+    }
+
+    .hero h1 {
+      max-width: 12ch;
+      margin: 0;
+      font-size: clamp(2.55rem, 11vw, 4.65rem);
+      font-weight: 850;
+      letter-spacing: -0.058em;
+      line-height: 0.99;
+    }
+
+    .highlight {
+      position: relative;
+      z-index: 0;
+      display: inline-block;
+      color: var(--brand-dark);
+      white-space: nowrap;
+    }
+
+    .highlight::after {
+      position: absolute;
+      right: -0.08em;
+      bottom: 0.02em;
+      left: -0.08em;
+      z-index: -1;
+      height: 0.3em;
+      border-radius: 999px;
+      background: var(--lime);
+      content: "";
+      transform: rotate(-1.4deg);
+    }
+
+    .lead {
+      max-width: 56ch;
+      margin: 1.3rem 0 1.75rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.13rem);
+      line-height: 1.72;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.1rem;
+      margin: 1.45rem 0 0;
+      padding: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      list-style: none;
+    }
+
+    .hero-proof li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-proof svg {
+      width: 16px;
+      height: 16px;
+      color: var(--brand);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      margin-bottom: 1rem;
+    }
+
+    .visual-glow {
+      position: absolute;
+      inset: 8% 0;
+      z-index: -1;
+      background: radial-gradient(circle at 62% 42%, rgba(215, 242, 126, 0.78), transparent 62%);
+      filter: blur(18px);
+    }
+
+    .mockup {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid rgba(16, 41, 31, 0.14);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.8rem 0.95rem;
+      border-bottom: 1px solid var(--line);
+      background: #f1efe7;
+    }
+
+    .mockup-bar .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c9d2cb;
+    }
+
+    .mockup-bar .dot:first-child {
+      background: var(--coral);
+    }
+
+    .mockup-title {
+      margin-left: 0.35rem;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mockup-body {
+      display: grid;
+      background: #fbfaf6;
+    }
+
+    .rail {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.9rem 0.5rem;
+      background: var(--brand-dark);
+    }
+
+    .rail-mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 0.25rem;
+      border-radius: 9px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .rail-item {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .rail-item.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--lime);
+    }
+
+    .rail-item svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .canvas {
+      display: grid;
+      gap: 0.8rem;
+      min-width: 0;
+      padding: 0.9rem;
+    }
+
+    .canvas-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .canvas-title {
+      font-size: 0.83rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .canvas-badge {
+      padding: 0.22rem 0.5rem;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--brand-dark);
+      font-size: 0.6rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .summary-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #123e2e, #256b51);
+      color: #fff;
+    }
+
+    .summary-label {
+      display: block;
+      margin-bottom: 0.15rem;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.6rem;
+      font-weight: 650;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .summary-value {
+      display: block;
+      font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+      font-weight: 850;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    .summary-trend {
+      flex: none;
+      padding: 0.3rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(215, 242, 126, 0.16);
+      color: var(--lime);
+      font-size: 0.62rem;
+      font-weight: 750;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 0.48rem;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+      padding: 0.58rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(16, 41, 31, 0.035);
+    }
+
+    .task-check {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 21px;
+      height: 21px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--paper);
+      color: transparent;
+    }
+
+    .task-check.done {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .task-check svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .task-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-name {
+      display: block;
+      overflow: hidden;
+      font-size: 0.72rem;
+      font-weight: 750;
+      line-height: 1.3;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .task-meta {
+      display: block;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 0.6rem;
+      line-height: 1.4;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mini-avatar {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--avatar, var(--brand));
+      color: #fff;
+      font-size: 0.52rem;
+      font-weight: 800;
+    }
+
+    .float-card {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      max-width: 220px;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid rgba(16, 41, 31, 0.1);
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 18px 36px -18px rgba(16, 41, 31, 0.45);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--mint);
+      color: var(--brand);
+    }
+
+    .float-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .float-copy {
+      min-width: 0;
+    }
+
+    .float-copy span,
+    .float-copy strong {
+      display: block;
+    }
+
+    .float-copy span {
+      color: var(--muted);
+      font-size: 0.58rem;
+      line-height: 1.4;
+    }
+
+    .float-copy strong {
+      font-size: 0.7rem;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .float-invoice {
+      top: -1rem;
+      right: 0.25rem;
+    }
+
+    .float-team {
+      bottom: -1.35rem;
+      left: 0.25rem;
+      animation-delay: -3s;
+    }
+
+    .avatar-stack {
+      display: flex;
+      flex: none;
+      padding-left: 0.35rem;
+    }
+
+    .avatar-stack .mini-avatar {
+      width: 26px;
+      height: 26px;
+      margin-left: -8px;
+      border: 2px solid #fff;
+    }
+
+    /* Logos */
+    .logos {
+      padding: 1.45rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.72);
+    }
+
+    .logos-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .logos-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .logo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem 1.6rem;
+    }
+
+    .logo-row span {
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      opacity: 0.48;
+    }
+
+    /* Shared section styles */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0;
+      color: var(--brand);
+      font-size: 0.73rem;
+      font-weight: 850;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--coral);
+      content: "";
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 2.4rem;
+    }
+
+    .section-header h2 {
+      margin: 0.65rem 0 0.9rem;
+      font-size: clamp(2rem, 7vw, 3.15rem);
+      font-weight: 850;
+      letter-spacing: -0.05em;
+      line-height: 1.07;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.72;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .feature-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 1.15rem;
+      border-radius: 14px;
+      background: var(--mint);
+      color: var(--brand-dark);
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.68;
+    }
+
+    .feature-card.featured {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .feature-card.featured .feature-icon {
+      background: rgba(215, 242, 126, 0.14);
+      color: var(--lime);
+    }
+
+    .feature-card.featured p {
+      color: #b8c9c0;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+
+    .testimonial-head {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .testimonial-head .section-header {
+      margin-bottom: 0;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 0.6rem;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .stars {
+      color: var(--amber);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .testimonial {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.35rem;
+      padding: 1.45rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .testimonial blockquote {
+      margin: 0;
+    }
+
+    .testimonial blockquote p {
+      margin: 0.7rem 0 0;
+      color: var(--ink-2);
+      font-size: 0.94rem;
+      line-height: 1.72;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .person-avatar {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--avatar, var(--brand));
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .person strong,
+    .person span {
+      display: block;
+    }
+
+    .person strong {
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+
+    .person span {
+      color: var(--muted);
+      font-size: 0.74rem;
+      line-height: 1.45;
+    }
+
+    /* Pricing */
+    .pricing {
+      position: relative;
+    }
+
+    .pricing .section-header {
+      margin-right: auto;
+      margin-left: auto;
+      text-align: center;
+    }
+
+    .pricing .kicker {
+      justify-content: center;
+    }
+
+    .billing-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      margin: 0 auto 2.2rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: #e9ebe2;
+    }
+
+    .billing-toggle button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.9rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .billing-toggle button.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(16, 41, 31, 0.1);
+    }
+
+    .save-badge {
+      padding: 0.12rem 0.4rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.61rem;
+      font-weight: 800;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 1.55rem 1.35rem;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .price-card.popular {
+      border: 2px solid var(--brand);
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9ef 100%);
+      box-shadow: 0 26px 54px -28px rgba(27, 91, 68, 0.5);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .plan-name {
+      margin: 0 0 0.4rem;
+      color: var(--brand);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .plan-desc {
+      max-width: 30ch;
+      min-height: 2.9em;
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.2rem 0.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .price-amount {
+      font-size: clamp(2rem, 8vw, 2.35rem);
+      font-weight: 850;
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+
+    .price-period {
+      color: var(--muted);
+      font-size: 0.74rem;
+      line-height: 1.4;
+    }
+
+    .plan-features {
+      display: grid;
+      gap: 0.65rem;
+      margin: 0 0 1.5rem;
+      padding: 1.2rem 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      color: var(--ink-2);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .plan-features svg {
+      flex: none;
+      width: 17px;
+      height: 17px;
+      margin-top: 0.1rem;
+      color: var(--brand);
+    }
+
+    .price-card .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .pricing-footnote {
+      margin: 1.5rem 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    /* FAQ */
+    .faq {
+      border-top: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .faq-intro .section-header {
+      margin-bottom: 1.4rem;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      max-width: 390px;
+      padding: 0.95rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-card .feature-icon {
+      width: 38px;
+      height: 38px;
+      margin: 0;
+      border-radius: 12px;
+    }
+
+    .contact-card .feature-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .contact-card strong,
+    .contact-card a {
+      display: block;
+      line-height: 1.45;
+    }
+
+    .contact-card strong {
+      font-size: 0.84rem;
+    }
+
+    .contact-card a {
+      color: var(--brand);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .faq-list details {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-list details[open] {
+      border-color: rgba(27, 91, 68, 0.35);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-list summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.05rem;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 750;
+      line-height: 1.45;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .faq-list details[open] .faq-icon {
+      background: var(--brand);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 0 1.05rem 1.05rem;
+      color: var(--muted);
+      font-size: 0.89rem;
+      line-height: 1.72;
+    }
+
+    .faq-answer p {
+      margin: 0;
+    }
+
+    /* CTA band */
+    .cta-section {
+      padding: 0 0 4.5rem;
+      background: var(--paper-2);
+    }
+
+    .cta-band {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      overflow: hidden;
+      padding: 2.25rem 1.4rem;
+      border-radius: 28px;
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .cta-band::before,
+    .cta-band::after {
+      position: absolute;
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .cta-band::before {
+      top: -120px;
+      right: -90px;
+      width: 290px;
+      height: 290px;
+      background: radial-gradient(circle, rgba(215, 242, 126, 0.28), transparent 68%);
+    }
+
+    .cta-band::after {
+      bottom: -110px;
+      left: 18%;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255, 118, 87, 0.2), transparent 68%);
+    }
+
+    .cta-copy,
+    .cta-actions {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-band h2 {
+      max-width: 17ch;
+      margin: 0 0 0.7rem;
+      font-size: clamp(1.85rem, 6vw, 2.85rem);
+      font-weight: 850;
+      letter-spacing: -0.05em;
+      line-height: 1.08;
+    }
+
+    .cta-band p {
+      max-width: 49ch;
+      margin: 0;
+      color: #b8c9c0;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 3rem 0 1.5rem;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .footer-brand p {
+      max-width: 34ch;
+      margin: 0.9rem 0 0.8rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.68;
+    }
+
+    .footer-brand a {
+      color: var(--brand);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .footer-col h3 {
+      margin: 0 0 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .footer-col ul {
+      display: grid;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer-col a {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--brand);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 2.3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .footer-bottom a {
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--brand);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Tablet */
+    @media (min-width: 560px) {
+      .mockup-body {
+        grid-template-columns: 56px 1fr;
+      }
+
+      .rail {
+        display: flex;
+      }
+
+      .canvas {
+        padding: 1rem;
+      }
+
+      .float-invoice {
+        top: -1.25rem;
+        right: -0.5rem;
+      }
+
+      .float-team {
+        bottom: -1.5rem;
+        left: -0.75rem;
+      }
+    }
+
+    @media (min-width: 680px) {
+      .container {
+        width: min(calc(100% - 3rem), var(--container));
+      }
+
+      .hero {
+        padding-top: 4rem;
+      }
+
+      .logos-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+
+      .logo-row {
+        justify-content: flex-end;
+      }
+
+      .features-grid,
+      .testimonial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .testimonial-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .rating-pill {
+        align-self: flex-end;
+        flex: none;
+      }
+
+      .cta-band {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 3rem 2.5rem;
+      }
+
+      .cta-actions {
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.6fr 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 680px) and (max-width: 899px) {
+      .testimonial:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Desktop navigation */
+    @media (min-width: 860px) {
+      .container {
+        width: min(calc(100% - 4rem), var(--container));
+      }
+
+      .nav-wrap {
+        min-height: 78px;
+      }
+
+      .nav-toggle {
+        display: none;
+      }
+
+      .primary-nav {
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+      }
+
+      .nav-links {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.1rem;
+      }
+
+      .nav-links a {
+        padding: 0.55rem 0.8rem;
+        font-size: 0.9rem;
+      }
+
+      .nav-cta {
+        width: auto;
+        min-height: 42px;
+        margin: 0 0 0 0.45rem;
+        padding: 0.65rem 1.05rem;
+        font-size: 0.88rem;
+      }
+
+      .section {
+        padding: 6rem 0;
+      }
+
+      .section-header {
+        margin-bottom: 2.8rem;
+      }
+
+      .section-header p {
+        font-size: 1.03rem;
+      }
+
+      .faq-grid {
+        grid-template-columns: 0.82fr 1.18fr;
+        gap: 4rem;
+        align-items: start;
+      }
+
+      .faq-intro {
+        position: sticky;
+        top: 110px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .features-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .testimonial-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.1rem;
+        align-items: center;
+      }
+
+      .price-card {
+        padding: 1.7rem 1.5rem;
+      }
+
+      .price-card.popular {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+      }
+    }
+
+    /* Desktop hero */
+    @media (min-width: 980px) {
+      .hero {
+        padding: 5.2rem 0 6.4rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+        gap: 2.4rem;
+      }
+
+      .hero-visual {
+        margin: 0.5rem 0 0 0.75rem;
+      }
+
+      .mockup {
+        transform: rotate(1deg);
+      }
+
+      .float-invoice {
+        top: 7%;
+        right: -1.5rem;
+      }
+
+      .float-team {
+        bottom: 7%;
+        left: -2rem;
+      }
+
+      .logos {
+        padding: 1.65rem 0;
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .hero-grid {
+        gap: 3.25rem;
+      }
+
+      .hero-visual {
+        margin-left: 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header" id="beranda">
+    <div class="container nav-wrap">
+      <a class="brand" href="#beranda" aria-label="Rapi — kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="4" rx="2" fill="currentColor"/>
+            <rect x="3" y="10" width="12" height="4" rx="2" fill="currentColor"/>
+            <rect x="3" y="16" width="16" height="4" rx="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Rapi</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+          <li><a href="#harga">Harga</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary nav-cta" href="#harga">Coba gratis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Ruang kerja all-in-one untuk tim modern</p>
+          <h1 id="hero-title">Bikin kerja tim lebih <span class="highlight">rapi</span>, bukan makin ribet.</h1>
+          <p class="lead">Rapi menyatukan proyek, komunikasi, dan tagihan dalam satu dasbor yang gampang dipakai. Kurangi rapat status, perbanyak progres nyata.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#harga">
+              Coba gratis 14 hari
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#fitur">Jelajahi fitur</a>
+          </div>
+          <ul class="hero-proof" aria-label="Keunggulan singkat">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              Tanpa kartu kredit
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              Siap dalam 5 menit
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              Batalkan kapan saja
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-glow"></div>
+          <div class="mockup">
+            <div class="mockup-bar">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="mockup-title">rapi.id / Proyek / Kampanye Q3</span>
+            </div>
+            <div class="mockup-body">
+              <div class="rail">
+                <span class="rail-mark">R</span>
+                <span class="rail-item active">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                </span>
+                <span class="rail-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg>
+                </span>
+                <span class="rail-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+                </span>
+                <span class="rail-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.3-5.5 7-5.5s6.2 2 7 5.5"/></svg>
+                </span>
+              </div>
+              <div class="canvas">
+                <div class="canvas-head">
+                  <span class="canvas-title">Papan proyek</span>
+                  <span class="canvas-badge">6 tugas selesai</span>
+                </div>
+                <div class="summary-card">
+                  <div>
+                    <span class="summary-label">Total terbayar</span>
+                    <span class="summary-value">Rp 84,2 jt</span>
+                  </div>
+                  <span class="summary-trend">+18% bulan ini</span>
+                </div>
+                <div class="task-list">
+                  <div class="task">
+                    <span class="task-check done">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+                    </span>
+                    <div class="task-main">
+                      <span class="task-name">Desain landing page</span>
+                      <span class="task-meta">Nalar Studio · Hari ini</span>
+                    </div>
+                    <span class="mini-avatar" style="--avatar:#1b5b44">NP</span>
+                  </div>
+                  <div class="task">
+                    <span class="task-check"></span>
+                    <div class="task-main">
+                      <span class="task-name">Revisi deck presentasi</span>
+                      <span class="task-meta">Tim Klien · Besok</span>
+                    </div>
+                    <span class="mini-avatar" style="--avatar:#e26a4a">BS</span>
+                  </div>
+                  <div class="task">
+                    <span class="task-check done">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+                    </span>
+                    <div class="task-main">
+                      <span class="task-name">Kirim invoice #024</span>
+                      <span class="task-meta">Otomatis · 24 Okt</span>
+                    </div>
+                    <span class="mini-avatar" style="--avatar:#8a6bb8">SM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-invoice">
+            <span class="float-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+            </span>
+            <span class="float-copy">
+              <span>Invoice #024</span>
+              <strong>Lunas · Rp 12,5 jt</strong>
+            </span>
+          </div>
+
+          <div class="float-card float-team">
+            <span class="avatar-stack">
+              <span class="mini-avatar" style="--avatar:#1b5b44">NP</span>
+              <span class="mini-avatar" style="--avatar:#e26a4a">BS</span>
+              <span class="mini-avatar" style="--avatar:#8a6bb8">SM</span>
+            </span>
+            <span class="float-copy">
+              <span>Tim sinkron</span>
+              <strong>4 anggota aktif</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logos" aria-label="Dipercaya oleh tim dari berbagai industri">
+      <div class="container logos-inner">
+        <p class="logos-label">Dipercaya 2.400+ tim yang bergerak cepat</p>
+        <div class="logo-row" aria-label="Nama klien fiktif">
+          <span>Nalar Studio</span>
+          <span>Kontra</span>
+          <span>Kirana Coffee</span>
+          <span>Pakar Digital</span>
+          <span>Selaras</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fitur" aria-labelledby="fitur-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker">Fitur</p>
+          <h2 id="fitur-title">Semua yang tim butuhkan, tanpa tab yang berantakan.</h2>
+          <p>Dari tugas pertama sampai pembayaran terakhir, Rapi menyatukan alur kerja supaya semua orang bisa bergerak dengan arah yang sama.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16"/></svg>
+            </span>
+            <h3>Papan proyek visual</h3>
+            <p>Atur tugas dalam Kanban, daftar, atau timeline. Semua orang tahu apa yang harus dikerjakan berikutnya.</p>
+          </article>
+
+          <article class="feature-card featured">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>
+            </span>
+            <h3>Invoice otomatis</h3>
+            <p>Buat tagihan dari jam kerja atau milestone proyek, lalu kirim dan pantau status pembayaran tanpa keluar aplikasi.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-3.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8M8 15h5"/></svg>
+            </span>
+            <h3>Diskusi di tempat yang sama</h3>
+            <p>Komentar menempel langsung di tugas dan file. Tidak ada lagi info penting yang tenggelam di grup chat.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </span>
+            <h3>Laporan kilat</h3>
+            <p>Lihat beban tim, progres proyek, dan arus kas dalam laporan yang selalu terbarui secara real-time.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M8 14h4"/></svg>
+            </span>
+            <h3>Portal klien</h3>
+            <p>Beri klien akses transparan ke progres, file, dan persetujuan tanpa perlu berbagi akses internal.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l2-2A5 5 0 0 0 12 4l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></svg>
+            </span>
+            <h3>Terhubung dengan tools Anda</h3>
+            <p>Sinkronkan Google Drive, Slack, dan 30+ aplikasi lain supaya alur kerja tetap mulus.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials" id="testimoni" aria-labelledby="testimoni-title">
+      <div class="container">
+        <div class="testimonial-head">
+          <div class="section-header">
+            <p class="kicker">Testimoni</p>
+            <h2 id="testimoni-title">Dipercaya tim yang menolak kerja berantakan.</h2>
+            <p>Dari studio dua orang sampai agensi 50 orang, Rapi membantu tim fokus ke pekerjaan yang benar-benar penting.</p>
+          </div>
+          <div class="rating-pill" aria-label="Rating 4,9 dari 5 berdasarkan lebih dari 180 ulasan">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>4,9/5 · 180+ ulasan</span>
+          </div>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <blockquote>
+              <span class="stars" role="img" aria-label="Rating 5 dari 5">★★★★★</span>
+              <p>Dulu kami butuh rapat satu jam hanya untuk update status. Sekarang semua terlihat di papan proyek, dan rapat mingguan kami selesai dalam 15 menit.</p>
+            </blockquote>
+            <div class="person">
+              <span class="person-avatar" style="--avatar:#1b5b44" aria-hidden="true">NP</span>
+              <div>
+                <strong>Nadia Prameswari</strong>
+                <span>Founder Nalar Studio</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial">
+            <blockquote>
+              <span class="stars" role="img" aria-label="Rating 5 dari 5">★★★★★</span>
+              <p>Invoice yang biasanya molor dua minggu sekarang terkirim otomatis dan langsung terpantau. Cash flow kami jadi jauh lebih sehat.</p>
+            </blockquote>
+            <div class="person">
+              <span class="person-avatar" style="--avatar:#e26a4a" aria-hidden="true">BS</span>
+              <div>
+                <strong>Bima Santoso</strong>
+                <span>COO Kirana Coffee</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial">
+            <blockquote>
+              <span class="stars" role="img" aria-label="Rating 5 dari 5">★★★★★</span>
+              <p>Klien bisa melihat progres dan memberi approval tanpa kami harus kirim update manual tiap hari. Komunikasi jadi lebih tenang dan profesional.</p>
+            </blockquote>
+            <div class="person">
+              <span class="person-avatar" style="--avatar:#8a6bb8" aria-hidden="true">SM</span>
+              <div>
+                <strong>Sinta Maharani</strong>
+                <span>Project Lead Kontra</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="harga" aria-labelledby="harga-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="kicker">Harga</p>
+          <h2 id="harga-title">Pilih paket yang pas untuk tim Anda.</h2>
+          <p>Mulai gratis, lalu naik ke paket Pro saat tim Anda butuh lebih banyak tenaga. Semua harga dalam Rupiah.</p>
+        </div>
+
+        <div class="billing-toggle" role="group" aria-label="Siklus tagihan">
+          <button type="button" class="is-active" data-billing="monthly" aria-pressed="true">Bulanan</button>
+          <button type="button" data-billing="yearly" aria-pressed="false">Tahunan <span class="save-badge">Hemat 20%</span></button>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3 class="plan-name">Starter</h3>
+            <p class="plan-desc">Untuk kamu yang baru merapikan alur kerja.</p>
+            <div class="price">
+              <span class="price-amount" data-monthly="Rp0" data-yearly="Rp0">Rp0</span>
+              <span class="price-period" data-monthly="/selamanya" data-yearly="/selamanya">/selamanya</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Hingga 3 proyek aktif
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                1 anggota tim
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Papan Kanban dasar
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Portal klien 1 halaman
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Dukungan via email
+              </li>
+            </ul>
+            <a class="btn btn-ghost" href="mailto:halo@rapi.id?subject=Mulai%20paket%20Starter">Mulai gratis</a>
+          </article>
+
+          <article class="price-card popular">
+            <span class="popular-badge">Paling populer</span>
+            <h3 class="plan-name">Pro</h3>
+            <p class="plan-desc">Untuk tim kecil dan studio kreatif yang sedang tumbuh.</p>
+            <div class="price">
+              <span class="price-amount" data-monthly="Rp149.000" data-yearly="Rp119.000">Rp149.000</span>
+              <span class="price-period" data-monthly="/bulan" data-yearly="/bulan, ditagih tahunan">/bulan</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Proyek tanpa batas
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Hingga 10 anggota tim
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Invoice &amp; pembayaran otomatis
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Portal klien bermerek
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Laporan real-time
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Automation 100 aksi/bulan
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Prioritas dukungan
+              </li>
+            </ul>
+            <a class="btn btn-primary" href="mailto:halo@rapi.id?subject=Coba%20gratis%20paket%20Pro">Coba gratis 14 hari</a>
+          </article>
+
+          <article class="price-card">
+            <h3 class="plan-name">Bisnis</h3>
+            <p class="plan-desc">Untuk agensi dan perusahaan dengan banyak tim.</p>
+            <div class="price">
+              <span class="price-amount" data-monthly="Rp399.000" data-yearly="Rp319.000">Rp399.000</span>
+              <span class="price-period" data-monthly="/bulan" data-yearly="/bulan, ditagih tahunan">/bulan</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Semua di Pro, plus:
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Anggota tim tanpa batas
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Automation tanpa batas
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Multi-workspace
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Hak akses lanjutan
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                SSO dan audit log
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Manajer akun khusus
+              </li>
+            </ul>
+            <a class="btn btn-ghost" href="mailto:halo@rapi.id?subject=Demo%20Rapi%20Bisnis">Hubungi tim kami</a>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">Semua paket termasuk pembaruan gratis dan dukungan berbahasa Indonesia.</p>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <div class="section-header">
+            <p class="kicker">FAQ</p>
+            <h2 id="faq-title">Masih ragu? Kami jawab singkat.</h2>
+            <p>Tidak menemukan jawaban yang dicari? Tim kami siap membantu tanpa basa-basi.</p>
+          </div>
+          <div class="contact-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            </span>
+            <div>
+              <strong>Tanya langsung ke tim kami</strong>
+              <a href="mailto:halo@rapi.id">halo@rapi.id</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>
+              Apakah saya perlu kartu kredit untuk mulai?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Tidak. Paket Starter gratis selamanya, dan uji coba Pro 14 hari bisa dimulai tanpa kartu kredit. Anda bisa mencoba seluruh fitur utama sebelum memutuskan berlangganan.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Bagaimana Rapi menjaga data tim saya?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Data dienkripsi saat disimpan maupun dikirim, dengan pencadangan otomatis setiap hari. Paket Bisnis dilengkapi SSO dan audit log untuk kontrol akses yang lebih ketat.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Apakah klien bisa ikut memantau proyek?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Bisa. Undang klien sebagai tamu dengan akses terbatas untuk melihat progres, memberi komentar, dan menyetujui hasil kerja tanpa bisa mengubah pengaturan internal.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Apakah Rapi cocok untuk tim yang mobile?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Sangat cocok. Rapi berjalan penuh di browser ponsel maupun desktop, jadi approval dan update tetap jalan dari mana saja.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              Bagaimana cara berhenti berlangganan?
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Anda bisa membatalkan kapan saja dari menu pengaturan. Paket tetap aktif sampai akhir periode berjalan, tanpa biaya tersembunyi atau proses yang berbelit.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-copy">
+            <h2 id="cta-title">Saatnya kerja lebih rapi, bukan lebih lama.</h2>
+            <p>Mulai gratis hari ini. Tidak perlu kartu kredit, tidak perlu instalasi rumit. Tim Anda bisa langsung mencoba dalam hitungan menit.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-lime" href="#harga">Coba gratis sekarang</a>
+            <a class="btn btn-outline-light" href="mailto:halo@rapi.id?subject=Tanya%20tentang%20Rapi">Tanya lewat email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#beranda" aria-label="Rapi — kembali ke beranda">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="4" rx="2" fill="currentColor"/>
+                <rect x="3" y="10" width="12" height="4" rx="2" fill="currentColor"/>
+                <rect x="3" y="16" width="16" height="4" rx="2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>Rapi</span>
+          </a>
+          <p>Ruang kerja all-in-one yang bikin proyek, tim, dan pembayaran terasa lebih ringan.</p>
+          <a href="mailto:halo@rapi.id">halo@rapi.id</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Jelajahi</h3>
+          <ul>
+            <li><a href="#fitur">Fitur</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+            <li><a href="#harga">Harga</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Mulai</h3>
+          <ul>
+            <li><a href="#harga">Coba gratis</a></li>
+            <li><a href="#harga">Bandingkan paket</a></li>
+            <li><a href="mailto:halo@rapi.id?subject=Halo%20tim%20Rapi">Hubungi tim</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Rapi. Dibuat dengan rapi di Indonesia.</span>
+        <a href="#beranda">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.querySelector('.site-header');
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.getElementById('primary-nav');
+
+      const setMenu = (open) => {
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      };
+
+      toggle.addEventListener('click', () => {
+        setMenu(!nav.classList.contains('is-open'));
+      });
+
+      nav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenu(false));
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        if (nav.classList.contains('is-open') && !nav.contains(event.target) && !toggle.contains(event.target)) {
+          setMenu(false);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 860) setMenu(false);
+      });
+
+      const updateHeader = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      };
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+
+      const billingButtons = document.querySelectorAll('[data-billing]');
+      const amounts = document.querySelectorAll('.price-amount');
+      const periods = document.querySelectorAll('.price-period');
+
+      const setBilling = (cycle) => {
+        billingButtons.forEach((button) => {
+          const active = button.dataset.billing === cycle;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+
+        amounts.forEach((amount) => {
+          amount.textContent = amount.dataset[cycle];
+        });
+
+        periods.forEach((period) => {
+          period.textContent = period.dataset[cycle];
+        });
+      };
+
+      billingButtons.forEach((button) => {
+        button.addEventListener('click', () => setBilling(button.dataset.billing));
+      });
+
+      const faqs = document.querySelectorAll('.faq-list details');
+      faqs.forEach((faq) => {
+        faq.addEventListener('toggle', () => {
+          if (!faq.open) return;
+          faqs.forEach((other) => {
+            if (other !== faq) other.open = false;
+          });
+        });
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
